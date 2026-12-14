@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="PasTech | Cybersecurity — Impara a difenderti dai cybercriminali, spiegato semplice. Video, guide gratuite e progetti GitHub." />
+    <meta name="description" content="Pasquale | Cybersecurity — Social e GitHub." />
     <link rel="icon" href="data:," />
-    <title>PasTech | Cybersecurity</title>
+    <title>Pasquale | Cybersecurity</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,577 +18,159 @@
         --line:#262b30;
         --line-strong:#343b42;
         --accent:#3ecf8e;
-        --accent-dim:rgba(62,207,142,.12);
         --text:#f2f4f5;
-        --muted:#a7b0b8;
         --faint:#7d878f;
-        --radius:12px;
       }
       *{box-sizing:border-box}
-      html{scroll-behavior:smooth}
       body{
         margin:0;
         background:var(--bg);
         color:var(--text);
         font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
         font-size:16px;
-        line-height:1.6;
+        line-height:1.5;
         padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
         overflow-x:hidden;
         -webkit-font-smoothing:antialiased;
       }
-      .wrap{max-width:1024px;margin:0 auto;padding:0 20px 64px}
       a{color:inherit;text-decoration:none}
-      button{font:inherit;cursor:pointer}
       :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-      .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 
-      /* ---------- HERO ---------- */
-      .hero{display:grid;gap:36px;padding:56px 0 48px}
-      @media(min-width:900px){
-        .hero{grid-template-columns:1.1fr .9fr;align-items:start;padding:72px 0 56px;gap:56px}
+      .wrap{
+        max-width:560px;
+        margin:0 auto;
+        padding:64px 20px 56px;
       }
-      .eyebrow{
-        margin:0;font-size:.92rem;font-weight:600;color:var(--accent);
+      @media(max-width:480px){
+        .wrap{padding:44px 16px 40px}
       }
+
+      header{text-align:center;margin-bottom:36px}
       h1{
-        margin:14px 0 0;font-size:clamp(2.1rem,5.6vw,3.4rem);line-height:1.12;
-        font-weight:800;letter-spacing:-.02em;text-wrap:balance;
+        margin:0;
+        font-size:clamp(1.9rem,6vw,2.5rem);
+        line-height:1.15;
+        font-weight:800;
+        letter-spacing:-.02em;
+        text-wrap:balance;
       }
-      .tagline{font-size:clamp(1.02rem,2.4vw,1.16rem);color:var(--muted);max-width:52ch;margin:18px 0 0}
-      .tagline strong{color:var(--text);font-weight:600}
-      .topics{
-        display:flex;flex-wrap:wrap;gap:6px 18px;margin:22px 0 0;padding:0;list-style:none;
-        color:var(--faint);font-size:.94rem;font-weight:500;
-      }
-      .topics li{display:inline-flex;align-items:center;gap:18px}
-      .topics li:not(:last-child)::after{content:"·";color:var(--line-strong)}
-      .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-      .btn{
-        display:inline-flex;align-items:center;gap:9px;min-height:50px;
-        padding:12px 22px;border-radius:10px;font-weight:600;font-size:.98rem;
-        border:1px solid transparent;transition:background .15s ease,border-color .15s ease;
-      }
-      .btn svg{width:18px;height:18px;flex:none}
-      .btn-primary{background:var(--text);color:#101314}
-      .btn-primary:hover{background:#ffffff}
-      .btn-ghost{background:transparent;border-color:var(--line-strong);color:var(--text)}
-      .btn-ghost:hover{border-color:var(--faint);background:var(--panel)}
-      .handle-row{display:flex;align-items:center;gap:10px;margin-top:22px;color:var(--faint);font-size:.92rem;flex-wrap:wrap}
-      .handle{
-        display:inline-flex;align-items:center;gap:8px;min-height:38px;
-        background:var(--panel);border:1px solid var(--line);border-radius:8px;
-        color:var(--text);font-weight:600;padding:6px 13px;font-size:.92rem;
-        transition:border-color .15s ease;
-      }
-      .handle:hover{border-color:var(--line-strong)}
-      .handle svg{width:14px;height:14px;color:var(--faint)}
+      h1 span{color:var(--accent)}
 
-      /* about panel */
-      .about{
-        background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-        padding:26px 28px;
+      nav{display:grid;gap:12px}
+      .link{
+        --brand:var(--accent);
+        --brand-soft:rgba(62,207,142,.12);
+        --brand-glow:rgba(62,207,142,.28);
+        display:flex;
+        align-items:center;
+        gap:16px;
+        min-height:64px;
+        padding:14px 20px;
+        background:var(--panel);
+        border:1px solid var(--line);
+        border-radius:12px;
+        font-weight:600;
+        font-size:1.05rem;
+        -webkit-tap-highlight-color:transparent;
+        transition:border-color .18s ease,background .18s ease,box-shadow .18s ease,color .18s ease;
       }
-      .about h2{margin:0 0 4px;font-size:1.05rem;font-weight:700}
-      .about .role{margin:0;color:var(--muted);font-size:.94rem}
-      .about dl{margin:20px 0 0;padding:0}
-      .about .row{
-        display:grid;grid-template-columns:118px 1fr;gap:14px;
-        padding:13px 0;border-top:1px solid var(--line);font-size:.94rem;
+      .link.tiktok{--brand:#25f4ee;--brand-soft:rgba(37,244,238,.10);--brand-glow:rgba(254,44,85,.35)}
+      .link.instagram{--brand:#e1306c;--brand-soft:rgba(225,48,108,.13);--brand-glow:rgba(225,48,108,.35)}
+      .link.telegram{--brand:#229ed9;--brand-soft:rgba(34,158,217,.13);--brand-glow:rgba(34,158,217,.35)}
+      .link.youtube{--brand:#ff3b30;--brand-soft:rgba(255,0,0,.12);--brand-glow:rgba(255,0,0,.35)}
+      .link.linkedin{--brand:#0a66c2;--brand-soft:rgba(10,102,194,.16);--brand-glow:rgba(10,102,194,.42)}
+      .link.github{--brand:#f0f6fc;--brand-soft:rgba(240,246,252,.10);--brand-glow:rgba(240,246,252,.25)}
+      @media(hover:hover){
+        .link:hover{
+          border-color:var(--brand);
+          background:linear-gradient(0deg,var(--brand-soft),var(--brand-soft)),var(--panel-2);
+          box-shadow:0 0 0 1px var(--brand),0 8px 28px var(--brand-glow);
+        }
+        .link:hover .arrow{color:var(--brand);transform:translateX(3px)}
       }
-      .about dt{color:var(--faint);font-weight:500}
-      .about dd{margin:0;color:var(--text)}
-      .about dd span{color:var(--muted)}
-
-      /* ---------- SECTIONS ---------- */
-      section{margin-top:8px;padding-top:44px;border-top:1px solid var(--line)}
-      .sec-head{margin-bottom:24px;max-width:62ch}
-      .sec-head h2{margin:0;font-size:clamp(1.4rem,3.6vw,1.8rem);font-weight:700;letter-spacing:-.015em}
-      .sec-head p{margin:6px 0 0;color:var(--muted);font-size:.98rem}
-
-      /* socials */
-      .socials{display:grid;gap:12px}
-      @media(min-width:640px){.socials{grid-template-columns:1fr 1fr}.socials .social:last-child{grid-column:1/-1}}
-      .social{
-        display:flex;align-items:center;gap:16px;text-align:left;width:100%;
-        background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-        padding:18px 20px;min-height:80px;color:var(--text);
-        transition:border-color .15s ease,background .15s ease;
+      .link:active,.link:focus-visible{
+        border-color:var(--brand);
+        background:linear-gradient(0deg,var(--brand-soft),var(--brand-soft)),var(--panel-2);
+        box-shadow:0 0 0 1px var(--brand),0 8px 28px var(--brand-glow);
       }
-      .social:hover{border-color:var(--line-strong);background:var(--panel-2)}
-      .social .icon{
-        width:46px;height:46px;flex:none;border-radius:10px;display:grid;place-items:center;
-        background:var(--panel-2);border:1px solid var(--line);color:var(--text);
+      .link:active .arrow,.link:focus-visible .arrow{color:var(--brand);transform:translateX(3px)}
+      .link:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+      .link .icon{
+        width:42px;height:42px;flex:none;
+        display:grid;place-items:center;
       }
-      .social .icon svg{width:22px;height:22px}
-      .social .name{display:block;font-weight:600;font-size:1.04rem;line-height:1.3}
-      .social .meta{display:block;color:var(--muted);font-size:.9rem;margin-top:1px}
-      .social .arrow{margin-left:auto;color:var(--faint);font-size:1.15rem;flex:none}
-
-      /* start here */
-      .steps{display:grid;gap:12px}
-      @media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
-      .step{
-        background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
-        display:flex;flex-direction:column;gap:7px;transition:border-color .15s ease,background .15s ease;
-      }
-      a.step:hover{border-color:var(--line-strong);background:var(--panel-2)}
-      .step .n{font-size:.84rem;font-weight:700;color:var(--accent)}
-      .step h3{margin:0;font-size:1.06rem;font-weight:600;line-height:1.35}
-      .step p{margin:0;color:var(--muted);font-size:.93rem}
-      .step .go{margin-top:auto;padding-top:10px;color:var(--text);font-weight:600;font-size:.92rem;display:inline-flex;gap:6px;align-items:center;min-height:34px}
-      .step .go span{color:var(--accent)}
-
-      /* guides: one panel, one button for everything */
-      .guides-panel{
-        background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-        padding:26px 28px;display:grid;gap:22px;
-      }
-      @media(min-width:820px){
-        .guides-panel{grid-template-columns:1.25fr .75fr;align-items:center;gap:36px}
-      }
-      .guides-panel h3{margin:0;font-size:1.08rem;font-weight:700;line-height:1.35}
-      .guides-panel .intro{margin:6px 0 0;color:var(--muted);font-size:.95rem}
-      .guide-list{list-style:none;margin:18px 0 0;padding:0}
-      .guide-list li{
-        display:flex;gap:12px;align-items:flex-start;
-        padding:13px 0;border-top:1px solid var(--line);
-      }
-      .guide-list li:first-child{border-top:none;padding-top:2px}
-      .guide-list .icon{
-        width:38px;height:38px;flex:none;border-radius:9px;display:grid;place-items:center;
-        background:var(--accent-dim);color:var(--accent);
-      }
-      .guide-list .icon svg{width:19px;height:19px}
-      .guide-list b{display:block;font-weight:600;font-size:.98rem;line-height:1.35}
-      .guide-list span{display:block;color:var(--muted);font-size:.9rem;margin-top:1px}
-      .guide-list .fmt{color:var(--faint);font-size:.83rem;margin-top:3px}
-      .guides-action{display:grid;gap:10px;justify-items:start}
-      @media(min-width:820px){.guides-action{justify-items:stretch}}
-      .guides-action .btn{justify-content:center}
-      .guides-action p{margin:0;color:var(--faint);font-size:.88rem;text-align:left}
-      @media(min-width:820px){.guides-action p{text-align:center}}
-
-      /* projects */
-      .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-      .filter{
-        min-height:40px;padding:8px 17px;border-radius:999px;border:1px solid var(--line-strong);
-        background:transparent;color:var(--muted);font-weight:500;font-size:.92rem;
-        transition:background .15s ease,color .15s ease,border-color .15s ease;
-      }
-      .filter:hover{color:var(--text)}
-      .filter[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:#101314}
-      .projects{display:grid;gap:12px}
-      @media(min-width:640px){.projects{grid-template-columns:1fr 1fr}}
-      @media(min-width:980px){.projects{grid-template-columns:repeat(4,1fr)}}
-      .project{
-        background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;
-        display:flex;flex-direction:column;gap:6px;min-height:128px;
-      }
-      .project .repo{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:600;font-size:.9rem;color:var(--text);word-break:break-word}
-      .project p{margin:0;color:var(--muted);font-size:.9rem}
-      .project .stack{margin-top:auto;padding-top:8px;font-size:.82rem;color:var(--faint)}
-      .project[hidden]{display:none}
-      .all-projects{margin-top:20px}
-
-      /* featured projects */
-      .featured-label{
-        margin:0 0 12px;font-size:.9rem;font-weight:700;color:var(--text);
-        display:flex;align-items:center;gap:10px;
-      }
-      .featured-label::after{content:"";flex:1;height:1px;background:var(--line)}
-      .featured{display:grid;gap:12px;margin-bottom:28px}
-      @media(min-width:820px){.featured{grid-template-columns:repeat(3,1fr)}}
-      .featured .project{background:var(--panel-2);border-color:var(--line-strong);min-height:148px;padding:20px}
-      .featured .tag{
-        align-self:flex-start;font-size:.76rem;font-weight:700;letter-spacing:.02em;
-        color:var(--accent);background:var(--accent-dim);
-        border-radius:999px;padding:3px 10px;
-      }
-      .featured .repo{font-size:.94rem}
-      .all-label{margin:0 0 12px;font-size:.9rem;font-weight:700;color:var(--text)}
-
-      /* golden rules */
-      .rules ul{list-style:none;margin:0;padding:0;display:grid;gap:18px 36px}
-      @media(min-width:720px){.rules ul{grid-template-columns:1fr 1fr}}
-      .rules li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:.98rem}
-      .rules li svg{width:21px;height:21px;flex:none;color:var(--accent);margin-top:2px}
-      .rules li b{color:var(--text);font-weight:600}
-
-      footer{
-        margin-top:56px;border-top:1px solid var(--line);padding-top:26px;
-        display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;color:var(--faint);font-size:.9rem;
-      }
-      footer .brand{font-weight:700;color:var(--text)}
-      footer .brand span{color:var(--accent)}
-
-      .toast{
-        position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-        transform:translate(-50%,16px);z-index:50;max-width:min(92vw,460px);
-        background:var(--panel-2);border:1px solid var(--line-strong);color:var(--text);
-        border-radius:10px;padding:13px 20px;font-weight:500;font-size:.94rem;text-align:center;
-        box-shadow:0 16px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;
-        transition:opacity .25s ease,transform .25s ease;
-      }
-      .toast.show{opacity:1;transform:translate(-50%,0)}
+      .link .icon svg{width:36px;height:36px;display:block}
+      .link.tiktok .icon,.link.instagram .icon{width:38px;height:38px;margin:0 2px;border-radius:11px}
+      .link.tiktok .icon{background:#000}
+      .link.tiktok .icon svg{width:24px;height:24px}
+      .link.instagram .icon{background:linear-gradient(45deg,#feda75 0%,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5 100%)}
+      .link.instagram .icon svg{width:28px;height:28px}
+      .link.telegram .icon svg{width:38px;height:38px}
+      .link.youtube .icon svg{width:40px;height:40px}
+      .link.linkedin .icon svg{width:34px;height:34px}
+      .link.github .icon svg{width:36px;height:36px}
+      .link .arrow{margin-left:auto;color:var(--faint);font-size:1.1rem;flex:none;transition:color .18s ease,transform .18s ease}
 
       @media(prefers-reduced-motion:reduce){
-        html{scroll-behavior:auto}
         *,*::before,*::after{animation:none!important;transition:none!important}
       }
     </style>
   </head>
   <body>
     <div class="wrap">
-
-      <!-- HERO -->
-      <header class="hero">
-        <div>
-          <p class="eyebrow">PasTech | Cybersecurity</p>
-          <h1>Impara a difenderti dai cybercriminali, spiegato semplice.</h1>
-          <p class="tagline">Sono <strong>Pasquale</strong>, studente ITS Cloud Native &amp; Cybersecurity. Aiuto chi parte da zero a riconoscere le truffe e a proteggere telefono, account e dati, con video brevi, guide gratuite e progetti pratici — spiegati passo passo, senza paroloni.</p>
-          <ul class="topics" aria-label="Argomenti trattati">
-            <li>OSINT</li><li>Phishing</li><li>Linux</li><li>Kali</li><li>Pentesting</li>
-          </ul>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="#guide">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
-              Guide gratuite
-            </a>
-            <a class="btn btn-ghost" href="#seguimi">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-              Guarda i video
-            </a>
-          </div>
-          <div class="handle-row">
-            <span>Mi trovi ovunque come</span>
-            <button class="handle" id="copyHandle" type="button" aria-label="Copia il nome utente @_pastech_">
-              @_pastech_
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <aside class="about" aria-label="Presentazione">
-          <h2>Pasquale</h2>
-          <p class="role">Studente ITS Cloud Native &amp; Cybersecurity</p>
-          <dl>
-            <div class="row">
-              <dt>Chi sono</dt>
-              <dd>Uno studente che impara la cybersecurity e la spiega in modo semplice.</dd>
-            </div>
-            <div class="row">
-              <dt>Cosa trovi</dt>
-              <dd>Video brevi, guide gratuite e progetti <span>su truffe, account, telefono e reti</span></dd>
-            </div>
-            <div class="row">
-              <dt>Per chi</dt>
-              <dd>Per chi vuole difendersi online, anche senza basi di informatica.</dd>
-            </div>
-            <div class="row">
-              <dt>Principio</dt>
-              <dd>Solo laboratorio, sistemi propri o con permesso esplicito.</dd>
-            </div>
-          </dl>
-        </aside>
+      <header>
+        <h1>Pasquale | <span>Cybersecurity</span></h1>
       </header>
 
-      <!-- SOCIALS -->
-      <section id="seguimi" aria-labelledby="seguimi-title" style="border-top:none;padding-top:0">
-        <div class="sec-head">
-          <h2 id="seguimi-title">Seguimi qui</h2>
-          <p>Seguimi dove preferisci: video brevi sui social, contenuti professionali su LinkedIn.</p>
-        </div>
-        <div class="socials">
-          <a class="social" href="https://www.tiktok.com/@_pastech_" target="_blank" rel="noopener">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.4 1.1 2.5 2.6 2.5 1.6 0 2.7-1.2 2.7-3V3h3z"/></svg>
-            </span>
-            <span>
-              <span class="name">TikTok</span>
-              <span class="meta">@_pastech_ · Video brevi di cybersecurity</span>
-            </span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
+      <nav aria-label="Link PasTech">
+        <a class="link tiktok" href="https://www.tiktok.com/@_pastech_" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="#25f4ee" transform="translate(-.9,-.6)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#fe2c55" transform="translate(.9,.6)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#fff" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </span>
+          TikTok
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
 
-          <a class="social" href="https://www.instagram.com/_pastech_/" target="_blank" rel="noopener">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
-            </span>
-            <span>
-              <span class="name">Instagram</span>
-              <span class="meta">@_pastech_ · Reel di cybersecurity</span>
-            </span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
+        <a class="link instagram" href="https://www.instagram.com/_pastech_/" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="#fff" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+          </span>
+          Instagram
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
 
-          <a class="social" href="https://www.youtube.com/@Pas-Tech" target="_blank" rel="noopener">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12z"/></svg>
-            </span>
-            <span>
-              <span class="name">YouTube Shorts</span>
-              <span class="meta">@Pas-Tech · Shorts di cybersecurity</span>
-            </span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
+        <a class="link telegram" href="https://t.me/+c093M4u4lIxkNDVk" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="#229ed9" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          </span>
+          Telegram
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
 
-          <a class="social" href="https://it.linkedin.com/in/pasquale-gigliosetto-b542bb276" target="_blank" rel="noopener">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg>
-            </span>
-            <span>
-              <span class="name">LinkedIn</span>
-              <span class="meta">Pasquale Gigliosetto · Contenuti professionali</span>
-            </span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
+        <a class="link youtube" href="https://www.youtube.com/@Pas-Tech" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="#ff0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </span>
+          YouTube
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
 
-          <a class="social" href="https://t.me/+c093M4u4lIxkNDVk" target="_blank" rel="noopener">
-            <span class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6 18.8 19.3c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8L18 6.6c.4-.3-.1-.5-.6-.2L6.6 13.2 2 11.8c-1-.3-1-1 .2-1.5l18.2-7c.8-.3 1.6.2 1.5 1.3Z"/></svg>
-            </span>
-            <span>
-              <span class="name">Telegram</span>
-              <span class="meta">Canale PasTech · Aggiornamenti e guide</span>
-            </span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </section>
+        <a class="link linkedin" href="https://it.linkedin.com/in/pasquale-gigliosetto-b542bb276" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="#0a66c2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </span>
+          LinkedIn
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
 
-      <!-- START HERE -->
-      <section aria-labelledby="inizia-title">
-        <div class="sec-head">
-          <h2 id="inizia-title">Inizia da qui</h2>
-          <p>Se è la prima volta che arrivi, parti da questi tre passi.</p>
-        </div>
-        <div class="steps">
-          <a class="step" href="https://www.instagram.com/reel/Dg2Q_j2uiFE/" target="_blank" rel="noopener">
-            <span class="n">Passo 1</span>
-            <h3>Il tuo telefono è stato hackerato?</h3>
-            <p>6 segnali da non ignorare: app sconosciute, microfono attivo da solo, accessi strani e altro.</p>
-            <span class="go">Guarda il video <span aria-hidden="true">→</span></span>
-          </a>
-          <a class="step" href="#guide">
-            <span class="n">Passo 2</span>
-            <h3>Scarica le guide gratuite</h3>
-            <p>PDF pratici su Nmap, Wireshark e tecniche Windows. Gratis, senza iscrizione.</p>
-            <span class="go">Vai alle guide <span aria-hidden="true">→</span></span>
-          </a>
-          <a class="step" href="#progetti">
-            <span class="n">Passo 3</span>
-            <h3>Guarda i progetti</h3>
-            <p>Laboratori di OSINT, DNS e sicurezza di rete che costruisco mentre studio.</p>
-            <span class="go">Vai ai progetti <span aria-hidden="true">→</span></span>
-          </a>
-        </div>
-      </section>
-
-      <!-- GUIDES -->
-      <section id="guide" aria-labelledby="guide-title">
-        <div class="sec-head">
-          <h2 id="guide-title">Guide gratuite</h2>
-          <p>Tutte in un unico posto: apri la cartella e scarica quelle che ti servono.</p>
-        </div>
-        <div class="guides-panel">
-          <div>
-            <h3>Cosa trovi nella cartella</h3>
-            <p class="intro">PDF pratici da tenere sul telefono o sul PC, gratis e senza iscrizione.</p>
-            <ul class="guide-list">
-              <li>
-                <span class="icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
-                </span>
-                <span>
-                  <b>Guida Nmap &amp; Wireshark</b>
-                  <span>Scansionare una rete e leggere il traffico, passo dopo passo.</span>
-                  <span class="fmt">PDF · 385 KB</span>
-                </span>
-              </li>
-              <li>
-                <span class="icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
-                </span>
-                <span>
-                  <b>Tecniche di esecuzione DLL in Windows</b>
-                  <span>Come funzionano le DLL e perché le usano anche gli attaccanti.</span>
-                  <span class="fmt">PDF · 1,3 MB</span>
-                </span>
-              </li>
-            </ul>
-          </div>
-          <div class="guides-action">
-            <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1WwOhJlWXkaQYB7rQVmCn1E3b-AnYytWR?usp=sharing" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
-              Tutte le guide gratuite
-            </a>
-            <p>Si apre la cartella Google Drive con tutte le guide.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- PROJECTS -->
-      <section id="progetti" aria-labelledby="progetti-title">
-        <div class="sec-head">
-          <h2 id="progetti-title">Progetti GitHub</h2>
-          <p>Quello che costruisco studiando cybersecurity, dai laboratori OSINT alla sicurezza di rete.</p>
-        </div>
-
-        <p class="featured-label">In evidenza</p>
-        <div class="featured">
-          <article class="project">
-            <span class="tag">OSINT</span>
-            <span class="repo">cybersecurity_osint_lab</span>
-            <p>Laboratorio OSINT per raccogliere informazioni da fonti pubbliche.</p>
-            <span class="stack">Python · Shodan SDK · Requests</span>
-          </article>
-          <article class="project">
-            <span class="tag">Sicurezza web</span>
-            <span class="repo">StateGuard_Auth</span>
-            <p>Sistema di autenticazione con sessioni lato server.</p>
-            <span class="stack">Node.js · Express · Bash</span>
-          </article>
-          <article class="project">
-            <span class="tag">Reti</span>
-            <span class="repo">Inter_VLAN_Routing</span>
-            <p>Routing tra VLAN in una rete aziendale simulata.</p>
-            <span class="stack">Cisco Packet Tracer · IEEE 802.1Q</span>
-          </article>
-        </div>
-
-        <p class="all-label">Tutti i progetti</p>
-        <div class="filters" role="group" aria-label="Filtra i progetti">
-          <button class="filter" type="button" data-filter="all" aria-pressed="true">Tutti</button>
-          <button class="filter" type="button" data-filter="python" aria-pressed="false">Python</button>
-          <button class="filter" type="button" data-filter="web" aria-pressed="false">Web &amp; Node</button>
-          <button class="filter" type="button" data-filter="reti" aria-pressed="false">Reti</button>
-        </div>
-        <div class="projects" id="projectGrid">
-          <article class="project" data-cat="python">
-            <span class="repo">cybersecurity_osint_lab</span>
-            <p>Laboratorio OSINT per raccogliere informazioni da fonti pubbliche.</p>
-            <span class="stack">Python · Shodan SDK · Requests</span>
-          </article>
-          <article class="project" data-cat="python">
-            <span class="repo">dns_enumerator</span>
-            <p>Enumerazione dei record DNS di un dominio.</p>
-            <span class="stack">Python</span>
-          </article>
-          <article class="project" data-cat="python">
-            <span class="repo">async_banner_scanner</span>
-            <p>Scanner asincrono per leggere i banner dei servizi di rete.</p>
-            <span class="stack">Python</span>
-          </article>
-          <article class="project" data-cat="python">
-            <span class="repo">arp-spoofer</span>
-            <p>Esperimento ARP in laboratorio controllato.</p>
-            <span class="stack">Python · Scapy · Git</span>
-          </article>
-          <article class="project" data-cat="web">
-            <span class="repo">StateGuard_Auth</span>
-            <p>Sistema di autenticazione con sessioni lato server.</p>
-            <span class="stack">Node.js · Express · Bash</span>
-          </article>
-          <article class="project" data-cat="web">
-            <span class="repo">analytics-platform</span>
-            <p>Piattaforma di analisi dati con database SQL.</p>
-            <span class="stack">Node.js · PostgreSQL · HTML/CSS</span>
-          </article>
-          <article class="project" data-cat="python">
-            <span class="repo">twitter_sentiment_processor</span>
-            <p>Analisi del sentiment su testi con elaborazione del linguaggio.</p>
-            <span class="stack">Python · NLTK · Pandas</span>
-          </article>
-          <article class="project" data-cat="reti">
-            <span class="repo">Inter_VLAN_Routing</span>
-            <p>Routing tra VLAN in una rete aziendale simulata.</p>
-            <span class="stack">Cisco Packet Tracer · IEEE 802.1Q</span>
-          </article>
-        </div>
-        <div class="all-projects">
-          <a class="btn btn-ghost" href="https://github.com/PasTech0416/PasTech0416" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg>
-            Tutti i progetti su GitHub
-          </a>
-        </div>
-      </section>
-
-      <!-- GOLDEN RULES -->
-      <section class="rules" aria-labelledby="regole-title">
-        <div class="sec-head">
-          <h2 id="regole-title">Le regole d'oro</h2>
-          <p>Quattro cose che ti proteggono più di qualsiasi antivirus.</p>
-        </div>
-        <ul>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
-            <span><b>Password diversa per ogni account.</b> Se ne rubano una, non entrano ovunque.</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
-            <span><b>Autenticazione a due fattori sempre attiva,</b> soprattutto su email e social.</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
-            <span><b>Codici e password non si danno a nessuno.</b> Chi te li chiede è un truffatore.</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
-            <span><b>Prima di cliccare un link, fermati 5 secondi.</b> Le truffe vivono della fretta.</span>
-          </li>
-        </ul>
-      </section>
-
-      <footer>
-        <span class="brand">Pas<span>Tech</span> · Cybersecurity</span>
-        <span>Contenuti a scopo educativo: solo laboratorio, sistemi propri o con permesso esplicito.</span>
-      </footer>
+        <a class="link github" href="https://github.com/PasTech0416/PasTech0416" target="_blank" rel="noopener">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="#f0f6fc" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </span>
+          GitHub
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
     </div>
-
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-    <script>
-      (function(){
-        "use strict";
-
-        /* ---------- toast ---------- */
-        var toast = document.getElementById("toast");
-        var toastTimer = null;
-        function showToast(msg){
-          toast.textContent = msg;
-          toast.classList.add("show");
-          clearTimeout(toastTimer);
-          toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
-        }
-
-        /* ---------- copy handle ---------- */
-        document.getElementById("copyHandle").addEventListener("click", function(){
-          var handle = "@_pastech_";
-          if (navigator.clipboard && navigator.clipboard.writeText){
-            navigator.clipboard.writeText(handle).then(function(){
-              showToast("Copiato: " + handle);
-            }, function(){ showToast(handle); });
-          } else {
-            showToast(handle);
-          }
-        });
-
-        /* ---------- project filter ---------- */
-        var filterBtns = document.querySelectorAll(".filter");
-        var projects = document.querySelectorAll("#projectGrid .project");
-        Array.prototype.forEach.call(filterBtns, function(btn){
-          btn.addEventListener("click", function(){
-            Array.prototype.forEach.call(filterBtns, function(b){
-              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-            });
-            var f = btn.getAttribute("data-filter");
-            Array.prototype.forEach.call(projects, function(p){
-              p.hidden = !(f === "all" || p.getAttribute("data-cat") === f);
-            });
-          });
-        });
-      })();
-    </script>
   </body>
 </html>
